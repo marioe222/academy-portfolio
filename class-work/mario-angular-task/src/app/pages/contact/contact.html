@@ -1,0 +1,104 @@
+<section class="contact-banner">
+  <div class="breadcrumb">
+    <a routerLink="/">Home</a> &gt; <span>Contact</span>
+  </div>
+  <h1>Contact</h1>
+</section>
+
+<section class="get-in-touch">
+  <h2>Get In Touch With Us</h2>
+  <p>For More Information About Our Product &amp; Services. Please Feel Free To Drop Us An Email. Our Staff Always Be There To Help You Out, Do Not Hesitate!</p>
+</section>
+
+<section class="contact-content">
+
+  <div class="contact-info">
+
+    <div class="info-item">
+      <span class="icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+      </span>
+      <div>
+        <h4>Address</h4>
+        <p>236 5th SE Avenue, New York NY10000, United States</p>
+      </div>
+    </div>
+
+    <div class="info-item">
+      <span class="icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 2 .7 3a2 2 0 0 1-.4 2.1L8 10.3a16 16 0 0 0 6 6l1.5-1.5a2 2 0 0 1 2.1-.4c1 .3 2 .5 3 .7a2 2 0 0 1 1.4 2z"></path>
+        </svg>
+      </span>
+      <div>
+        <h4>Phone</h4>
+        <p>Mobile: +(84) 546-6789<br>Hotline: +(84) 456-6789</p>
+      </div>
+    </div>
+
+    <div class="info-item">
+      <span class="icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 6v6l4 2"></path>
+        </svg>
+      </span>
+      <div>
+        <h4>Working Time</h4>
+        <p>Monday-Friday: 9:00 - 22:00<br>Saturday-Sunday: 9:00 - 21:00</p>
+      </div>
+    </div>
+
+  </div>
+
+  <form class="contact-form" [formGroup]="contactForm" (ngSubmit)="submit()">
+
+    <div class="form-field">
+      <label for="name">Your name</label>
+      <input id="name" type="text" formControlName="name" placeholder="Abc">
+    </div>
+
+    <div class="form-field">
+      <label for="email">Email address</label>
+      <input id="email" type="email" formControlName="email" placeholder="Abc@def.com">
+    </div>
+
+    <div class="form-field">
+      <label for="subject">Subject</label>
+      <input id="subject" type="text" formControlName="subject" placeholder="This is an optional">
+    </div>
+
+    <div class="form-field">
+      <label for="message">Message</label>
+      <textarea id="message" formControlName="message" rows="5" placeholder="Hi! I'd like to ask about"></textarea>
+    </div>
+
+    @if (submitted) {
+      <p class="success-message">Thanks! Your message has been sent.</p>
+    }
+
+    <button type="submit" class="submit-btn">Submit</button>
+
+  </form>
+
+</section>
+
+<section class="features-strip">
+  <div class="feature">
+    <h3>Free Delivery</h3>
+    <p>For all orders over $50, consectetur adipim scing elit.</p>
+  </div>
+
+  <div class="feature">
+    <h3>90 Days Return</h3>
+    <p>If goods have problems, consectetur adipim scing elit.</p>
+  </div>
+
+  <div class="feature">
+    <h3>Secure Payment</h3>
+    <p>100% secure payment, consectetur adipim scing elit.</p>
+  </div>
+</section>

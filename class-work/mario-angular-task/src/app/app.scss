@@ -1,16 +1,26 @@
-.navbar {
-  display: flex;
-  gap: 20px;
-  padding: 15px;
-  background: #222;
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f4f6;
 }
 
-.navbar a {
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  padding: 20px;
+  background: #111827;
+}
+
+
+nav a {
   color: white;
   text-decoration: none;
   font-weight: bold;
 }
 
-.navbar a.active {
-  color: #00ffcc;
+
+nav a:hover {
+  color: #60a5fa;
 }

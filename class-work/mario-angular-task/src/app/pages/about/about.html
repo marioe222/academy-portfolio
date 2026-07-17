@@ -1,0 +1,64 @@
+<section class="about-banner">
+  <div class="breadcrumb">
+    <a routerLink="/">Home</a> &gt; <span>About</span>
+  </div>
+  <h1>About Us</h1>
+</section>
+
+<section class="about-intro">
+  <h2>Our Story</h2>
+  <p>
+    Meubel House was founded with a simple idea — furniture should be beautiful, functional, and built to last.
+    From our first small workshop to our current collection, we've stayed committed to quality craftsmanship
+    and timeless design that fits comfortably into modern homes.
+  </p>
+  <p>
+    Every piece we sell is chosen for its balance of form and function, so you can build a home that feels as
+    good as it looks.
+  </p>
+</section>
+
+<section class="about-stats">
+  @for (stat of stats; track stat.label) {
+    <div class="stat-card">
+      <p class="stat-value">{{ stat.value }}</p>
+      <p class="stat-label">{{ stat.label }}</p>
+    </div>
+  }
+</section>
+
+<section class="about-values">
+
+  <div class="value-card">
+    <h3>Quality Craftsmanship</h3>
+    <p>Every product is carefully sourced and inspected to meet our standards before it reaches your home.</p>
+  </div>
+
+  <div class="value-card">
+    <h3>Sustainable Materials</h3>
+    <p>We prioritize responsibly sourced wood and eco-friendly materials across our furniture collection.</p>
+  </div>
+
+  <div class="value-card">
+    <h3>Customer First</h3>
+    <p>From free delivery to hassle-free returns, we design every part of your experience around your comfort.</p>
+  </div>
+
+</section>
+
+<section class="features-strip">
+  <div class="feature">
+    <h3>Free Delivery</h3>
+    <p>For all orders over $50, consectetur adipim scing elit.</p>
+  </div>
+
+  <div class="feature">
+    <h3>90 Days Return</h3>
+    <p>If goods have problems, consectetur adipim scing elit.</p>
+  </div>
+
+  <div class="feature">
+    <h3>Secure Payment</h3>
+    <p>100% secure payment, consectetur adipim scing elit.</p>
+  </div>
+</section>

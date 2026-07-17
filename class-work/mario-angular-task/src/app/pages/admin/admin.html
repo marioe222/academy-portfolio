@@ -1,0 +1,20 @@
+<section class="admin-page">
+
+  <h1>Admin Dashboard</h1>
+
+  <div class="stats-grid">
+    @for (stat of stats; track stat.label) {
+      <div class="stat-card">
+        <p class="stat-label">{{ stat.label }}</p>
+        <p class="stat-value">{{ stat.value }}</p>
+      </div>
+    }
+  </div>
+
+  <div class="admin-sections">
+    <a routerLink="/admin/products">Manage Products</a>
+    <a routerLink="/admin/orders">Manage Orders</a>
+    <a routerLink="/admin/users">Manage Users</a>
+  </div>
+
+</section>

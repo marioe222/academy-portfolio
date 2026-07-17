@@ -1,0 +1,62 @@
+@if (cartService.isSidebarOpen()) {
+
+  <div class="cart-overlay" (click)="cartService.closeSidebar()"></div>
+
+  <aside class="cart-sidebar">
+
+    <div class="cart-sidebar-header">
+      <h3>Shopping Cart</h3>
+      <button type="button" class="close-btn" (click)="cartService.closeSidebar()" aria-label="Close cart">
+        &times;
+      </button>
+    </div>
+
+    @if (cartService.cartItems().length === 0) {
+      <p class="empty-cart">Your cart is empty.</p>
+    } @else {
+
+      <div class="cart-items">
+        @for (item of cartService.cartItems(); track item.id) {
+          <div class="cart-item">
+
+            <img [src]="item.image" [alt]="item.name">
+
+            <div class="item-info">
+              <p class="item-name">{{ item.name }}</p>
+              <p class="item-qty-price">
+                {{ item.quantity }} &times; Rs. {{ item.price | number:'1.2-2' }}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              class="remove-btn"
+              (click)="cartService.removeFromCart(item.id)"
+              aria-label="Remove item">
+              &times;
+            </button>
+
+          </div>
+        }
+      </div>
+
+      <div class="cart-sidebar-footer">
+        <div class="subtotal-row">
+          <span>Subtotal</span>
+          <span class="subtotal-amount">Rs. {{ cartService.cartTotal() | number:'1.2-2' }}</span>
+        </div>
+
+        <a routerLink="/cart" class="view-cart-btn" (click)="cartService.closeSidebar()">
+          View Cart
+        </a>
+
+        <a routerLink="/checkout" class="checkout-btn" (click)="cartService.closeSidebar()">
+          Checkout
+        </a>
+      </div>
+
+    }
+
+  </aside>
+
+}

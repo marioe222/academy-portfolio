@@ -1,0 +1,82 @@
+<form [formGroup]="registerForm" (ngSubmit)="submit()">
+
+  <h2>Create Account</h2>
+
+  <label>Username</label>
+  <br />
+  <input type="text" formControlName="username" />
+
+  @if (registerForm.get('username')?.touched && registerForm.get('username')?.errors) {
+    @if (registerForm.get('username')?.errors?.['required']) {
+      <small>Username is required.</small>
+    }
+    @if (registerForm.get('username')?.errors?.['minlength']) {
+      <small>Username must be at least 3 characters.</small>
+    }
+  }
+
+  <br />
+
+  <label>Email</label>
+  <br />
+  <input type="email" formControlName="email" />
+
+  @if (registerForm.get('email')?.touched && registerForm.get('email')?.errors) {
+    @if (registerForm.get('email')?.errors?.['required']) {
+      <small>Email is required.</small>
+    }
+    @if (registerForm.get('email')?.errors?.['email']) {
+      <small>Invalid email format.</small>
+    }
+  }
+
+  <br />
+
+  <label>Password</label>
+  <br />
+  <input type="password" formControlName="password" />
+
+  @if (registerForm.get('password')?.touched && registerForm.get('password')?.errors) {
+    @if (registerForm.get('password')?.errors?.['required']) {
+      <small>Password is required.</small>
+    }
+    @if (registerForm.get('password')?.errors?.['minlength']) {
+      <small>Password must be at least 6 characters.</small>
+    }
+    @if (registerForm.get('password')?.errors?.['passwordNoNumber']) {
+      <small>Password must contain at least one number.</small>
+    }
+  }
+
+  <br />
+
+  <label>Confirm Password</label>
+  <br />
+  <input type="password" formControlName="confirmPassword" />
+
+  @if (registerForm.get('confirmPassword')?.touched && registerForm.get('confirmPassword')?.errors) {
+    @if (registerForm.get('confirmPassword')?.errors?.['required']) {
+      <small>Confirm password is required.</small>
+    }
+  }
+
+  @if (registerForm.touched && registerForm.errors?.['passwordMismatch']) {
+    <small>Passwords do not match.</small>
+  }
+
+  <br />
+
+  @if (errorMessage) {
+    <p>{{ errorMessage }}</p>
+  }
+
+  <button type="submit" [disabled]="registerForm.invalid">
+    Register
+  </button>
+
+  <p class="auth-switch">
+    Already have an account?
+    <a routerLink="/login">Log in</a>
+  </p>
+
+</form>

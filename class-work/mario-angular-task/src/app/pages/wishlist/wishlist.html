@@ -1,0 +1,64 @@
+<section class="wishlist-banner">
+  <div class="breadcrumb"><a routerLink="/">Home</a> &gt; <span>Wishlist</span></div>
+  <h1>Wishlist</h1>
+</section>
+
+<section class="wishlist-page">
+  @if (wishlistService.wishlistItems().length === 0) {
+    <div class="empty-wishlist">
+      <p>Your wishlist is empty.</p>
+      <a routerLink="/products" class="browse-btn">Browse Products</a>
+    </div>
+  } @else {
+    <div class="wishlist-table">
+      <div class="wishlist-row header-row">
+        <span class="col-product">Product</span>
+        <span class="col-price">Price</span>
+        <span class="col-action">Action</span>
+      </div>
+
+      @for (item of wishlistService.wishlistItems(); track item.id) {
+        <div class="wishlist-row">
+          <div class="col-product">
+            <img [src]="item.image" [alt]="item.name" />
+            <span>{{ item.name }}</span>
+          </div>
+
+          <span class="col-price">Rs. {{ item.price | number: '1.2-2' }}</span>
+
+          <div class="col-action">
+            <button type="button" class="add-to-cart-btn" (click)="onAddToCart(item)">
+              Add To Cart
+            </button>
+
+            <button
+              type="button"
+              class="remove-btn"
+              (click)="onRemove(item.id)"
+              aria-label="Remove item"
+            >
+              &times;
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</section>
+
+<section class="features-strip">
+  <div class="feature">
+    <h3>Free Delivery</h3>
+    <p>For all orders over $50, consectetur adipim scing elit.</p>
+  </div>
+
+  <div class="feature">
+    <h3>90 Days Return</h3>
+    <p>If goods have problems, consectetur adipim scing elit.</p>
+  </div>
+
+  <div class="feature">
+    <h3>Secure Payment</h3>
+    <p>100% secure payment, consectetur adipim scing elit.</p>
+  </div>
+</section>

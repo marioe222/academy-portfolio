@@ -1,0 +1,97 @@
+<section class="cart-banner">
+  <div class="breadcrumb">
+    <a routerLink="/">Home</a> &gt; <span>Cart</span>
+  </div>
+  <h1>Cart</h1>
+</section>
+
+<section class="cart-page">
+
+  @if (cartService.cartItems().length === 0) {
+    <p class="empty-cart">Your cart is empty.</p>
+  } @else {
+
+    <div class="cart-grid">
+
+      <div class="cart-table">
+        <div class="cart-row header-row">
+          <span class="col-product">Product</span>
+          <span class="col-price">Price</span>
+          <span class="col-quantity">Quantity</span>
+          <span class="col-subtotal">Subtotal</span>
+        </div>
+
+        @for (item of cartService.cartItems(); track item.id) {
+          <div class="cart-row">
+
+            <div class="col-product">
+              <img [src]="item.image" [alt]="item.name">
+              <span>{{ item.name }}</span>
+            </div>
+
+            <span class="col-price">Rs. {{ item.price | number:'1.2-2' }}</span>
+
+            <span class="col-quantity">
+              <input
+                type="number"
+                min="1"
+                [value]="item.quantity"
+                (change)="onQuantityChange(item.id, $event)">
+            </span>
+
+            <span class="col-subtotal">
+              Rs. {{ item.price * item.quantity | number:'1.2-2' }}
+            </span>
+
+            <button
+              type="button"
+              class="remove-btn"
+              (click)="cartService.removeFromCart(item.id)"
+              aria-label="Remove item">
+              &times;
+            </button>
+
+          </div>
+        }
+      </div>
+
+      <div class="cart-totals">
+        <h3>Cart Totals</h3>
+
+        <div class="totals-row">
+          <span>Subtotal</span>
+          <span>Rs. {{ cartService.cartTotal() | number:'1.2-2' }}</span>
+        </div>
+
+        <div class="totals-row total-row">
+          <span>Total</span>
+          <span class="total-amount">Rs. {{ cartService.cartTotal() | number:'1.2-2' }}</span>
+        </div>
+
+        <button type="button" class="checkout-btn" routerLink="/checkout">
+          Check Out
+        </button>
+      </div>
+
+    </div>
+
+  }
+
+</section>
+
+<section class="features-strip">
+  <div class="feature">
+    <h3>Free Delivery</h3>
+    <p>For all orders over $50, consectetur adipim scing elit.</p>
+  </div>
+
+  <div class="feature">
+    <h3>90 Days Return</h3>
+    <p>If goods have problems, consectetur adipim scing elit.</p>
+  </div>
+
+  <div class="feature">
+    <h3>Secure Payment</h3>
+    <p>100% secure payment, consectetur adipim scing elit.</p>
+  </div>
+</section>

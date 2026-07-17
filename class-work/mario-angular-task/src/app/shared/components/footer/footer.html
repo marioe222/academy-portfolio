@@ -1,0 +1,45 @@
+<footer class="footer">
+
+    <div class="footer-top">
+
+        <div class="footer-address">
+            <p>400 University Drive Suite 200 Coral Gables,<br>FL 33134 USA</p>
+        </div>
+
+        <div class="footer-col">
+            <h4>Links</h4>
+            <a routerLink="/">Home</a>
+            <a routerLink="/products">Shop</a>
+            <a routerLink="/about">About</a>
+            <a routerLink="/contact">Contact</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>Help</h4>
+            <a routerLink="/payment-options">Payment Options</a>
+            <a routerLink="/returns">Returns</a>
+            <a routerLink="/privacy-policies">Privacy Policies</a>
+        </div>
+
+        <div class="footer-col newsletter">
+            <h4>Newsletter</h4>
+            <form class="subscribe-form" (ngSubmit)="onSubscribe()">
+                <input
+                    type="email"
+                    placeholder="Enter Your Email Address"
+                    [(ngModel)]="email"
+                    name="email"
+                    required>
+                <button type="submit">SUBSCRIBE</button>
+            </form>
+        </div>
+
+    </div>
+
+    <hr class="footer-divider">
+
+    <div class="footer-bottom">
+        <p>2026 Mario Furniture Store. All rights reserved</p>
+    </div>
+
+</footer>

@@ -1,0 +1,55 @@
+<form [formGroup]="loginForm" (ngSubmit)="submit()">
+
+  <h2>Login</h2>
+
+  <div>
+    <label for="email">Email</label>
+    <br>
+    <input id="email" type="email" formControlName="email">
+
+    @if (loginForm.get('email')?.touched && loginForm.get('email')?.errors) {
+      @if (loginForm.get('email')?.errors?.['required']) {
+        <small>Email is required.</small>
+      }
+      @if (loginForm.get('email')?.errors?.['email']) {
+        <small>Please enter a valid email.</small>
+      }
+    }
+  </div>
+
+  <br>
+
+  <div>
+    <label for="password">Password</label>
+    <br>
+    <input id="password" type="password" formControlName="password">
+
+    @if (loginForm.get('password')?.touched && loginForm.get('password')?.errors) {
+      @if (loginForm.get('password')?.errors?.['required']) {
+        <small>Password is required.</small>
+      }
+      @if (loginForm.get('password')?.errors?.['minlength']) {
+        <small>Password must be at least 6 characters.</small>
+      }
+      @if (loginForm.get('password')?.errors?.['passwordNoNumber']) {
+        <small>Password must contain at least one number.</small>
+      }
+    }
+  </div>
+
+  <br>
+
+  @if (errorMessage) {
+    <p>{{ errorMessage }}</p>
+  }
+
+  <button type="submit" [disabled]="loginForm.invalid">
+    Login
+  </button>
+
+  <p class="auth-switch">
+    Don't have an account?
+    <a routerLink="/register">Sign up</a>
+  </p>
+
+</form>

@@ -1,0 +1,136 @@
+:host {
+  display: block;
+}
+
+.about-banner {
+  width: 100%;
+  padding: 60px 80px;
+  background: #f6f2ea;
+  text-align: center;
+  box-sizing: border-box;
+
+  .breadcrumb {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 10px;
+
+    a {
+      color: #777;
+      text-decoration: none;
+
+      &:hover {
+        color: #8b5e34;
+      }
+    }
+
+    span {
+      color: #333;
+    }
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 600;
+  }
+}
+
+.about-intro {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 60px 80px;
+  text-align: center;
+  box-sizing: border-box;
+
+  h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 20px;
+  }
+
+  p {
+    font-size: 15px;
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 15px;
+  }
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 0 80px 60px;
+  box-sizing: border-box;
+
+  .stat-card {
+    text-align: center;
+    background: #f6f2ea;
+    padding: 30px 15px;
+    border-radius: 6px;
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: #8b5e34;
+      margin: 0 0 8px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: #666;
+      margin: 0;
+    }
+  }
+}
+
+.about-values {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  padding: 0 80px 60px;
+  box-sizing: border-box;
+
+  .value-card {
+    text-align: center;
+
+    h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 12px;
+    }
+
+    p {
+      font-size: 14px;
+      color: #777;
+      line-height: 1.7;
+      margin: 0;
+    }
+  }
+}
+
+.features-strip {
+  display: flex;
+  justify-content: space-around;
+  padding: 50px 80px;
+  background: #f6f2ea;
+  flex-wrap: wrap;
+  gap: 30px;
+  box-sizing: border-box;
+
+  .feature {
+    flex: 1 1 250px;
+
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 10px;
+    }
+
+    p {
+      font-size: 14px;
+      color: #777;
+      margin: 0;
+    }
+  }
+}
