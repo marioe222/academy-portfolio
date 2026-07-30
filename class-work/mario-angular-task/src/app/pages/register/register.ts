@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -20,19 +20,19 @@ import { AuthService } from '../../core/auth/services/auth.service';
 })
 export class RegisterComponent implements OnInit {
 
-  registerForm!: FormGroup;
-  errorMessage = '';
+  private fb = inject(FormBuilder);
+  private authService = inject(AuthService);
+  private router = inject(Router);
 
-  constructor(
-    private fb: FormBuilder,
-    private authService: AuthService,
-    private router: Router
-  ) {}
+  registerForm!: FormGroup;
+  errorMessage = signal('');
 
   ngOnInit(): void {
     this.registerForm = this.fb.group(
       {
         username: ['', [Validators.required, Validators.minLength(3)]],
+        firstName: ['', [Validators.required, Validators.minLength(2)]],
+        lastName: ['', [Validators.required, Validators.minLength(2)]],
         email: ['', [Validators.required, Validators.email]],
         password: ['', [Validators.required, Validators.minLength(6), passwordValidator]],
         confirmPassword: ['', [Validators.required]]
@@ -45,21 +45,23 @@ export class RegisterComponent implements OnInit {
 
   submit(): void {
     if (this.registerForm.invalid) {
+      this.registerForm.markAllAsTouched();
       return;
     }
 
-    this.errorMessage = '';
-    const registerData = this.registerForm.value;
+    this.errorMessage.set('');
+
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { confirmPassword, ...registerData } = this.registerForm.value;
 
     this.authService.register(registerData)
       .subscribe({
-        next: (response) => {
-          console.log('Registration successful', response);
+        next: () => {
           this.router.navigate(['/login']);
         },
 
-        error: () => {
-          this.errorMessage = 'Registration failed. Please try again.';
+        error: (err) => {
+          this.errorMessage.set(err.error?.message || 'Registration failed. Please try again.');
         }
       });
   }

@@ -93,6 +93,8 @@ export class SingleProductViewComponent implements OnInit {
         image: current.image
       });
     }
+
+    alert(`${current.title} added to cart!`);
   }
 
   onToggleWishlist(): void {
@@ -101,12 +103,19 @@ export class SingleProductViewComponent implements OnInit {
       return;
     }
 
+    const wasInWishlist = this.wishlistService.isInWishlist(String(current.id));
+
     this.wishlistService.toggleWishlist({
       id: String(current.id),
       name: current.title,
       price: current.price,
       image: current.image
     });
+
+    alert(wasInWishlist
+      ? `${current.title} removed from wishlist.`
+      : `${current.title} added to wishlist!`
+    );
   }
 
   starsArray(rate: number): number[] {

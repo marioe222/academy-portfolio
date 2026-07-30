@@ -9,53 +9,28 @@
   h1 {
     font-size: 28px;
     font-weight: 700;
+    margin: 0 0 5px;
+  }
+
+  .subtitle {
+    color: #777;
+    font-size: 14px;
     margin-bottom: 30px;
   }
+}
 
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-    margin-bottom: 40px;
-
-    .stat-card {
-      background: #f6f2ea;
-      padding: 25px;
-      border-radius: 6px;
-
-      .stat-label {
-        font-size: 13px;
-        color: #777;
-        margin: 0 0 10px;
-      }
-
-      .stat-value {
-        font-size: 24px;
-        font-weight: 700;
-        margin: 0;
-        color: #333;
-      }
-    }
-  }
-
-  .admin-sections {
-    display: flex;
-    gap: 20px;
-
-    a {
-      padding: 14px 24px;
-      border: 1px solid #333;
-      border-radius: 4px;
-      text-decoration: none;
-      color: #333;
-      font-weight: 600;
-      font-size: 14px;
-      transition: 0.3s;
-
-      &:hover {
-        background: #333;
-        color: #fff;
-      }
-    }
-  }
+.ag-theme-inventory {
+  --ag-font-family: 'Segoe UI', Arial, sans-serif;
+  --ag-font-size: 14px;
+  --ag-header-background-color: #333;
+  --ag-header-foreground-color: #fff;
+  --ag-header-font-weight: 600;
+  --ag-odd-row-background-color: #faf7f2;
+  --ag-row-hover-color: #f0e9dc;
+  --ag-selected-row-background-color: #e5ddcf;
+  --ag-border-color: #eee;
+  --ag-accent-color: #8b5e34;
+  --ag-cell-horizontal-padding: 16px;
+  --ag-header-height: 48px;
+  --ag-row-height: 52px;
 }

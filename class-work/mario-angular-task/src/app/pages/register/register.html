@@ -2,9 +2,9 @@
 
   <h2>Create Account</h2>
 
-  <label>Username</label>
+  <label for="username">Username</label>
   <br />
-  <input type="text" formControlName="username" />
+  <input id="username" type="text" formControlName="username" />
 
   @if (registerForm.get('username')?.touched && registerForm.get('username')?.errors) {
     @if (registerForm.get('username')?.errors?.['required']) {
@@ -17,9 +17,39 @@
 
   <br />
 
-  <label>Email</label>
+  <label for="firstName">First Name</label>
   <br />
-  <input type="email" formControlName="email" />
+  <input id="firstName" type="text" formControlName="firstName" />
+
+  @if (registerForm.get('firstName')?.touched && registerForm.get('firstName')?.errors) {
+    @if (registerForm.get('firstName')?.errors?.['required']) {
+      <small>First name is required.</small>
+    }
+    @if (registerForm.get('firstName')?.errors?.['minlength']) {
+      <small>First name must be at least 2 characters.</small>
+    }
+  }
+
+  <br />
+
+  <label for="lastName">Last Name</label>
+  <br />
+  <input id="lastName" type="text" formControlName="lastName" />
+
+  @if (registerForm.get('lastName')?.touched && registerForm.get('lastName')?.errors) {
+    @if (registerForm.get('lastName')?.errors?.['required']) {
+      <small>Last name is required.</small>
+    }
+    @if (registerForm.get('lastName')?.errors?.['minlength']) {
+      <small>Last name must be at least 2 characters.</small>
+    }
+  }
+
+  <br />
+
+  <label for="email">Email</label>
+  <br />
+  <input id="email" type="email" formControlName="email" />
 
   @if (registerForm.get('email')?.touched && registerForm.get('email')?.errors) {
     @if (registerForm.get('email')?.errors?.['required']) {
@@ -32,9 +62,9 @@
 
   <br />
 
-  <label>Password</label>
+  <label for="password">Password</label>
   <br />
-  <input type="password" formControlName="password" />
+  <input id="password" type="password" formControlName="password" />
 
   @if (registerForm.get('password')?.touched && registerForm.get('password')?.errors) {
     @if (registerForm.get('password')?.errors?.['required']) {
@@ -50,9 +80,9 @@
 
   <br />
 
-  <label>Confirm Password</label>
+  <label for="confirmPassword">Confirm Password</label>
   <br />
-  <input type="password" formControlName="confirmPassword" />
+  <input id="confirmPassword" type="password" formControlName="confirmPassword" />
 
   @if (registerForm.get('confirmPassword')?.touched && registerForm.get('confirmPassword')?.errors) {
     @if (registerForm.get('confirmPassword')?.errors?.['required']) {
@@ -66,8 +96,8 @@
 
   <br />
 
-  @if (errorMessage) {
-    <p>{{ errorMessage }}</p>
+  @if (errorMessage()) {
+    <p>{{ errorMessage() }}</p>
   }
 
   <button type="submit" [disabled]="registerForm.invalid">

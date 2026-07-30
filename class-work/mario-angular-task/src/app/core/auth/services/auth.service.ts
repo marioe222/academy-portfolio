@@ -1,9 +1,9 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { CookieService } from 'ngx-cookie-service';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 
-import { BehaviorSubject, Observable, map, tap } from 'rxjs';
+import { Observable, tap, switchMap, catchError, throwError } from 'rxjs';
 
 import { IUser } from '../models/user.model';
 import { LoginResponse } from '../interfaces/login-response.interface';
@@ -16,13 +16,9 @@ import { Endpoints } from '../../../endpoints';
 export class AuthService {
 
   private readonly tokenKey = 'token';
-  private readonly userKey = 'currentUser';
 
-  currentUser?: IUser;
-
-  private loggedIn!: BehaviorSubject<boolean>;
-
-  isLoggedIn$!: Observable<boolean>;
+  currentUser = signal<IUser | undefined>(undefined);
+  isLoggedIn = signal<boolean>(false);
 
   constructor(
     private http: HttpClient,
@@ -30,16 +26,13 @@ export class AuthService {
     private cookieService: CookieService
   ) {
 
-    // Restore user from cookie on app boot (survives page refresh)
-    this.currentUser = this.getStoredUser();
+    this.isLoggedIn.set(this.isAuthenticated());
 
-    this.loggedIn =
-      new BehaviorSubject<boolean>(
-        this.isAuthenticated()
-      );
-
-    this.isLoggedIn$ =
-      this.loggedIn.asObservable();
+    if (this.isAuthenticated()) {
+      Promise.resolve().then(() => {
+        this.fetchCurrentUser().subscribe();
+      });
+    }
 
   }
 
@@ -57,39 +50,13 @@ export class AuthService {
       }
     );
 
-    this.loggedIn.next(true);
-  }
-
-  private setStoredUser(user: IUser): void {
-    this.cookieService.set(
-      this.userKey,
-      JSON.stringify(user),
-      {
-        expires: 7,
-        path: '/'
-      }
-    );
-  }
-
-  private getStoredUser(): IUser | undefined {
-    const raw = this.cookieService.get(this.userKey);
-
-    if (!raw) {
-      return undefined;
-    }
-
-    try {
-      return JSON.parse(raw) as IUser;
-    } catch {
-      return undefined;
-    }
+    this.isLoggedIn.set(true);
   }
 
   removeToken(): void {
     this.cookieService.delete(this.tokenKey);
-    this.cookieService.delete(this.userKey);
 
-    this.loggedIn.next(false);
+    this.isLoggedIn.set(false);
   }
 
   isAuthenticated(): boolean {
@@ -99,7 +66,7 @@ export class AuthService {
   authentication(
     email: string,
     password: string
-  ): Observable<string> {
+  ): Observable<IUser> {
 
     return this.http
       .post<LoginResponse>(
@@ -112,16 +79,28 @@ export class AuthService {
       .pipe(
 
         tap((response) => {
-          this.currentUser = response.user;
-
           this.setToken(response.token);
-          this.setStoredUser(response.user);
         }),
 
-        map((response) => response.token)
+        switchMap(() => this.fetchCurrentUser())
 
       );
 
+  }
+
+  fetchCurrentUser(): Observable<IUser> {
+    return this.http
+      .get<IUser>(`${Endpoints.baseUrl}${Endpoints.user}`)
+      .pipe(
+        tap((user) => {
+          this.currentUser.set(user);
+        }),
+        catchError((error) => {
+          this.removeToken();
+          this.currentUser.set(undefined);
+          return throwError(() => error);
+        })
+      );
   }
 
   register(data: any): Observable<any> {
@@ -133,7 +112,7 @@ export class AuthService {
   }
 
   logout(): void {
-    this.currentUser = undefined;
+    this.currentUser.set(undefined);
 
     this.removeToken();
 
@@ -141,7 +120,7 @@ export class AuthService {
   }
 
   getCurrentUser(): IUser | undefined {
-    return this.currentUser;
+    return this.currentUser();
   }
 
 }

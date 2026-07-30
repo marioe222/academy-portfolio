@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -21,7 +21,7 @@ export class ContactComponent {
     message: ['', Validators.required]
   });
 
-  submitted = false;
+  submitted = signal(false);
 
   submit(): void {
     if (this.contactForm.invalid) {
@@ -29,11 +29,10 @@ export class ContactComponent {
       return;
     }
 
-    // hook this up to your contact/email service
-    console.log('Contact form submitted:', this.contactForm.value);
-
-    this.submitted = true;
+    this.submitted.set(true);
     this.contactForm.reset();
+
+    alert('Thanks! Your message has been sent.');
   }
 
 }

@@ -22,10 +22,10 @@ export class CheckoutComponent {
     firstName: ['', Validators.required],
     lastName: ['', Validators.required],
     companyName: [''],
-    country: ['Sri Lanka', Validators.required],
+    country: ['Lebanon', Validators.required],
     streetAddress: ['', Validators.required],
     townCity: ['', Validators.required],
-    province: ['Western Province', Validators.required],
+    province: [''],
     zipCode: ['', Validators.required],
     phone: ['', Validators.required],
     email: ['', [Validators.required, Validators.email]],
@@ -45,10 +45,12 @@ export class CheckoutComponent {
       total: this.cartService.cartTotal()
     };
 
-    // hook this up to your order/payment service
     console.log('Placing order:', orderData);
 
-    // clear cart and redirect after a successful order
+    alert('Your order has been placed successfully!');
+
+    this.cartService.clearCart();
+
     this.router.navigate(['/']);
   }
 

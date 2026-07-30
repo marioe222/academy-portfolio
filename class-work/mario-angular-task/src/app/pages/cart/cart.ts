@@ -19,4 +19,6 @@ export class CartComponent {
     this.cartService.updateQuantity(id, value);
   }
 
+
+
 }

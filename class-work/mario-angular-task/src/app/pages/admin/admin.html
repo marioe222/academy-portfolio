@@ -1,20 +1,19 @@
 <section class="admin-page">
 
-  <h1>Admin Dashboard</h1>
+  <h1>Inventory Management</h1>
+  <p class="subtitle">Inventory data example to view and manage products.</p>
 
-  <div class="stats-grid">
-    @for (stat of stats; track stat.label) {
-      <div class="stat-card">
-        <p class="stat-label">{{ stat.label }}</p>
-        <p class="stat-value">{{ stat.value }}</p>
-      </div>
-    }
-  </div>
-
-  <div class="admin-sections">
-    <a routerLink="/admin/products">Manage Products</a>
-    <a routerLink="/admin/orders">Manage Orders</a>
-    <a routerLink="/admin/users">Manage Users</a>
-  </div>
+  <ag-grid-angular
+    class="ag-theme-inventory"
+    style="width: 100%; height: 600px;"
+    [rowData]="rowData()"
+    [columnDefs]="colDefs"
+    [defaultColDef]="defaultColDef"
+    [pagination]="pagination"
+    [paginationPageSize]="paginationPageSize"
+    [paginationPageSizeSelector]="paginationPageSizeSelector"
+    (gridReady)="onGridReady($event)"
+    (cellValueChanged)="onCellValueChanged($event)">
+  </ag-grid-angular>
 
 </section>

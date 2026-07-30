@@ -5,20 +5,19 @@ import { RouterLink } from '@angular/router';
 
 import { ProductService } from '../../services/product.service';
 import { Product } from '../../core/auth/models/product';
-import { CartService } from '../../services/cart.service';
 import { WishlistService } from '../../services/wishlist.service';
+import { AddToCartComponent } from '../addtocart/addtocart';
 
 @Component({
   selector: 'app-products',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, AddToCartComponent],
   templateUrl: './products.component.html',
   styleUrl: './products.scss'
 })
 export class ProductsComponent implements OnInit {
 
   private productService = inject(ProductService);
-  private cartService = inject(CartService);
   private wishlistService = inject(WishlistService);
 
   allProducts = signal<Product[]>([]);
@@ -101,15 +100,6 @@ export class ProductsComponent implements OnInit {
     this.currentPage.set(prev);
   }
 
-  onAddToCart(product: Product): void {
-    this.cartService.addToCart({
-      id: String(product.id),
-      name: product.title,
-      price: product.price,
-      image: product.image
-    });
-  }
-
   onAddToWishlist(product: Product): void {
     this.wishlistService.addToWishlist({
       id: String(product.id),
@@ -117,6 +107,7 @@ export class ProductsComponent implements OnInit {
       price: product.price,
       image: product.image
     });
+    alert(`${product.title} added to wishlist!`);
   }
 
 }

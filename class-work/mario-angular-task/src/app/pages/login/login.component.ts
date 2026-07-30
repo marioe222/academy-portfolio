@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -19,14 +19,12 @@ import { AuthService } from '../../core/auth/services/auth.service';
 })
 export class LoginComponent implements OnInit {
 
-  loginForm!: FormGroup;
-  errorMessage = '';
+  private fb = inject(FormBuilder);
+  private authService = inject(AuthService);
+  private router = inject(Router);
 
-  constructor(
-    private fb: FormBuilder,
-    private authService: AuthService,
-    private router: Router
-  ) {}
+  loginForm!: FormGroup;
+  errorMessage = signal('');
 
   ngOnInit(): void {
     this.loginForm = this.fb.group({
@@ -45,14 +43,13 @@ export class LoginComponent implements OnInit {
 
     this.authService.authentication(email, password)
       .subscribe({
-        next: (response) => {
-          console.log('Login successful', response);
-          this.errorMessage = '';
+        next: () => {
+          this.errorMessage.set('');
           this.router.navigate(['/']);
         },
 
         error: () => {
-          this.errorMessage = 'Invalid email or password';
+          this.errorMessage.set('Invalid email or password');
         }
       });
   }

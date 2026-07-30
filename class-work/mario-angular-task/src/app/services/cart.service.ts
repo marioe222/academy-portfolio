@@ -15,10 +15,8 @@ export class CartService {
 
   private items = signal<CartItem[]>([]);
 
-  // Sidebar state
   isSidebarOpen = signal(false);
 
-  // Derived state
   cartItems = computed(() => this.items());
 
   cartCount = computed(() =>
@@ -29,7 +27,6 @@ export class CartService {
     this.items().reduce((total, item) => total + item.price * item.quantity, 0)
   );
 
-  // Cart actions
   addToCart(item: Omit<CartItem, 'quantity'>): void {
     this.items.update(current => {
       const existing = current.find(i => i.id === item.id);
@@ -65,7 +62,6 @@ export class CartService {
     );
   }
 
-  // Sidebar actions
   toggleSidebar(): void {
     this.isSidebarOpen.update(open => !open);
   }
@@ -76,6 +72,10 @@ export class CartService {
 
   closeSidebar(): void {
     this.isSidebarOpen.set(false);
+  }
+
+  clearCart(): void {
+  this.items.set([]);
   }
 
 }

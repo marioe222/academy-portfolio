@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Product } from '../core/auth/models/product';
@@ -8,9 +8,9 @@ import { Product } from '../core/auth/models/product';
 })
 export class ProductService {
 
-  private apiUrl = "https://fakestoreapi.com/products";
+  private http = inject(HttpClient);
 
-  constructor(private http: HttpClient) {}
+  private apiUrl = "https://fakestoreapi.com/products";
 
   getProducts(): Observable<Product[]> {
     return this.http.get<Product[]>(this.apiUrl);

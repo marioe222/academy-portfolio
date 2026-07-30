@@ -1,6 +1,11 @@
 @if (cartService.isSidebarOpen()) {
 
-  <div class="cart-overlay" (click)="cartService.closeSidebar()"></div>
+  <button
+    type="button"
+    class="cart-overlay"
+    (click)="cartService.closeSidebar()"
+    aria-label="Close cart overlay">
+  </button>
 
   <aside class="cart-sidebar">
 
@@ -24,7 +29,7 @@
             <div class="item-info">
               <p class="item-name">{{ item.name }}</p>
               <p class="item-qty-price">
-                {{ item.quantity }} &times; Rs. {{ item.price | number:'1.2-2' }}
+                {{ item.quantity }} &times; ${{ item.price | number:'1.2-2' }}
               </p>
             </div>
 
@@ -43,7 +48,7 @@
       <div class="cart-sidebar-footer">
         <div class="subtotal-row">
           <span>Subtotal</span>
-          <span class="subtotal-amount">Rs. {{ cartService.cartTotal() | number:'1.2-2' }}</span>
+          <span class="subtotal-amount">${{ cartService.cartTotal() | number:'1.2-2' }}</span>
         </div>
 
         <a routerLink="/cart" class="view-cart-btn" (click)="cartService.closeSidebar()">

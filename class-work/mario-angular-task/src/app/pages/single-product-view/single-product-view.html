@@ -28,7 +28,7 @@
 
       <h1>{{ p.title }}</h1>
 
-      <p class="price">Rs. {{ p.price | number:'1.2-2' }}</p>
+      <p class="price">${{ p.price | number:'1.2-2' }}</p>
 
       <div class="rating">
         @for (star of starsArray(p.rating.rate); track $index) {
@@ -156,7 +156,7 @@
             <img [src]="item.image" [alt]="item.title">
           </div>
           <p class="related-name">{{ item.title }}</p>
-          <p class="related-price">Rs. {{ item.price | number:'1.2-2' }}</p>
+          <p class="related-price">${{ item.price | number:'1.2-2' }}</p>
         </a>
       }
     </div>

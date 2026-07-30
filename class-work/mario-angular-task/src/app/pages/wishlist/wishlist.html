@@ -24,7 +24,7 @@
             <span>{{ item.name }}</span>
           </div>
 
-          <span class="col-price">Rs. {{ item.price | number: '1.2-2' }}</span>
+          <span class="col-price">${{ item.price | number: '1.2-2' }}</span>
 
           <div class="col-action">
             <button type="button" class="add-to-cart-btn" (click)="onAddToCart(item)">

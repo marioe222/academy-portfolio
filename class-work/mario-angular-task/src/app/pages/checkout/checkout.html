@@ -1,87 +1,89 @@
 <section class="checkout-banner">
-  <div class="breadcrumb">
-    <a routerLink="/">Home</a> &gt; <span>Checkout</span>
-  </div>
+  <div class="breadcrumb"><a routerLink="/">Home</a> &gt; <span>Checkout</span></div>
   <h1>Checkout</h1>
 </section>
 
 <form class="checkout-form" [formGroup]="billingForm" (ngSubmit)="placeOrder()">
-
   <div class="checkout-grid">
-
     <div class="billing-details">
       <h2>Billing details</h2>
 
       <div class="form-row">
         <div class="form-field">
           <label for="firstName">First Name</label>
-          <input id="firstName" type="text" formControlName="firstName">
+          <input id="firstName" type="text" formControlName="firstName" />
         </div>
 
         <div class="form-field">
           <label for="lastName">Last Name</label>
-          <input id="lastName" type="text" formControlName="lastName">
+          <input id="lastName" type="text" formControlName="lastName" />
         </div>
       </div>
 
       <div class="form-field">
         <label for="companyName">Company Name (Optional)</label>
-        <input id="companyName" type="text" formControlName="companyName">
+        <input id="companyName" type="text" formControlName="companyName" />
       </div>
 
       <div class="form-field">
         <label for="country">Country / Region</label>
         <select id="country" formControlName="country">
-          <option value="Sri Lanka">Sri Lanka</option>
-          <option value="India">India</option>
-          <option value="United States">United States</option>
-          <option value="United Kingdom">United Kingdom</option>
+          <option value="Lebanon">Lebanon</option>
         </select>
       </div>
 
       <div class="form-field">
         <label for="streetAddress">Street address</label>
-        <input id="streetAddress" type="text" formControlName="streetAddress">
+        <input id="streetAddress" type="text" formControlName="streetAddress" />
       </div>
 
       <div class="form-field">
         <label for="townCity">Town / City</label>
-        <input id="townCity" type="text" formControlName="townCity">
+        <input id="townCity" type="text" formControlName="townCity" />
       </div>
 
       <div class="form-field">
-        <label for="province">Province</label>
+        <label for="province">Governorate (Optional)</label>
         <select id="province" formControlName="province">
-          <option value="Western Province">Western Province</option>
-          <option value="Central Province">Central Province</option>
-          <option value="Southern Province">Southern Province</option>
-          <option value="Northern Province">Northern Province</option>
+          <option value="">Select a governorate</option>
+          <option value="Beirut">Beirut</option>
+          <option value="Mount Lebanon">Mount Lebanon</option>
+          <option value="North Governorate">North Governorate</option>
+          <option value="South Governorate">South Governorate</option>
+          <option value="Bekaa">Bekaa</option>
+          <option value="Nabatieh">Nabatieh</option>
+          <option value="Akkar">Akkar</option>
+          <option value="Baalbek-Hermel">Baalbek-Hermel</option>
         </select>
       </div>
 
       <div class="form-field">
         <label for="zipCode">ZIP code</label>
-        <input id="zipCode" type="text" formControlName="zipCode">
+        <input id="zipCode" type="text" formControlName="zipCode" />
       </div>
 
       <div class="form-field">
         <label for="phone">Phone</label>
-        <input id="phone" type="tel" formControlName="phone">
+        <input id="phone" type="tel" formControlName="phone" />
       </div>
 
       <div class="form-field">
         <label for="email">Email address</label>
-        <input id="email" type="email" formControlName="email">
+        <input id="email" type="email" formControlName="email" />
       </div>
 
       <div class="form-field">
         <label for="additionalInfo">Additional information</label>
-        <textarea id="additionalInfo" formControlName="additionalInfo" rows="3" placeholder="Notes about your order, e.g. special notes for delivery"></textarea>
+        <textarea
+          id="additionalInfo"
+          formControlName="additionalInfo"
+          rows="3"
+          placeholder="Notes about your order, e.g. special notes for delivery"
+        ></textarea>
       </div>
     </div>
 
     <div class="order-summary">
-
       <div class="summary-table">
         <div class="summary-row header-row">
           <span>Product</span>
@@ -90,52 +92,50 @@
 
         @for (item of cartService.cartItems(); track item.id) {
           <div class="summary-row">
-            <span>{{ item.name }} <span class="qty">&times; {{ item.quantity }}</span></span>
-            <span>Rs. {{ item.price * item.quantity | number:'1.2-2' }}</span>
+            <span
+              >{{ item.name }} <span class="qty">&times; {{ item.quantity }}</span></span
+            >
+            <span>${{ item.price * item.quantity | number: '1.2-2' }}</span>
           </div>
         }
 
         <div class="summary-row">
           <span>Subtotal</span>
-          <span>Rs. {{ cartService.cartTotal() | number:'1.2-2' }}</span>
+          <span>${{ cartService.cartTotal() | number: '1.2-2' }}</span>
         </div>
 
         <div class="summary-row total-row">
           <span>Total</span>
-          <span class="total-amount">Rs. {{ cartService.cartTotal() | number:'1.2-2' }}</span>
+          <span class="total-amount">${{ cartService.cartTotal() | number: '1.2-2' }}</span>
         </div>
       </div>
 
       <div class="payment-methods">
-
         <label class="payment-option">
-          <input type="radio" formControlName="paymentMethod" value="direct-bank-transfer">
+          <input type="radio" formControlName="paymentMethod" value="direct-bank-transfer" />
           <span class="radio-label">Direct Bank Transfer</span>
         </label>
 
         <p class="payment-note">
-          Make your payment directly into our bank account. Please use your Order ID as the payment reference. Your order will not be shipped until the funds have cleared in our account.
+          Make your payment directly into our bank account. Please use your Order ID as the payment
+          reference. Your order will not be shipped until the funds have cleared in our account.
         </p>
 
         <label class="payment-option">
-          <input type="radio" formControlName="paymentMethod" value="cash-on-delivery">
+          <input type="radio" formControlName="paymentMethod" value="cash-on-delivery" />
           <span class="radio-label">Cash On Delivery</span>
         </label>
-
       </div>
 
       <p class="privacy-note">
-        Your personal data will be used to support your experience throughout this website, to manage access to your account, and for other purposes described in our <a href="#">privacy policy</a>.
+        Your personal data will be used to support your experience throughout this website, to
+        manage access to your account, and for other purposes described in our
+        <a href="#">privacy policy</a>.
       </p>
 
-      <button type="submit" class="place-order-btn">
-        Place order
-      </button>
-
+      <button type="submit" class="place-order-btn">Place order</button>
     </div>
-
   </div>
-
 </form>
 
 <section class="features-strip">

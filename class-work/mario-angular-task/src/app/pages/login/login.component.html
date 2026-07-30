@@ -39,8 +39,8 @@
 
   <br>
 
-  @if (errorMessage) {
-    <p>{{ errorMessage }}</p>
+  @if (errorMessage()) {
+    <p>{{ errorMessage() }}</p>
   }
 
   <button type="submit" [disabled]="loginForm.invalid">

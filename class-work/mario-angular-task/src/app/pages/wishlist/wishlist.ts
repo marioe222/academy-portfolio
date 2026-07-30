@@ -23,6 +23,8 @@ export class WishlistComponent {
       price: item.price,
       image: item.image
     });
+
+    alert(`${item.name} added to cart!`);
   }
 
   onRemove(id: string): void {
