@@ -14,94 +14,154 @@
   </div>
 
   <div class="toolbar-right">
-    <label for="pageSize">Show</label>
-    <select id="pageSize" [ngModel]="pageSize()" (ngModelChange)="onPageSizeChange($event)">
-      <option [ngValue]="8">8</option>
-      <option [ngValue]="16">16</option>
-      <option [ngValue]="20">20</option>
-    </select>
 
-    <label for="sortBy">Sort by</label>
-    <select id="sortBy" [ngModel]="sortBy()" (ngModelChange)="onSortChange($event)">
-      <option value="default">Default</option>
-      <option value="price-asc">Price: Low to High</option>
-      <option value="price-desc">Price: High to Low</option>
-      <option value="name-asc">Name: A-Z</option>
-    </select>
+<label for="pageSize">Show</label>
+
+<select
+  id="pageSize"
+  [ngModel]="pageSize()"
+  (ngModelChange)="onPageSizeChange($event)">
+  <option [ngValue]="8">8</option>
+  <option [ngValue]="16">16</option>
+  <option [ngValue]="20">20</option>
+</select>
+
+<label for="sortBy">Sort by</label>
+
+<select
+  id="sortBy"
+  [ngModel]="sortBy()"
+  (ngModelChange)="onSortChange($event)">
+  <option value="default">Default</option>
+  <option value="price-asc">Price: Low to High</option>
+  <option value="price-desc">Price: High to Low</option>
+  <option value="name-asc">Name: A-Z</option>
+</select>
+
   </div>
 
 </section>
 
 <section class="product-grid">
 
-  @for (product of pagedProducts(); track product.id) {
-    <div class="product-card">
+@for (product of pagedProducts(); track product.id) {
 
-      <div class="product-image">
-        <img [src]="product.image" [alt]="product.title">
+<div class="product-card">
 
-        <div class="hover-actions">
-          <button type="button" aria-label="Add to wishlist" (click)="onAddToWishlist(product)">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path>
-            </svg>
-            <span class="tooltip">Wishlist</span>
-          </button>
+  <a
+    [routerLink]="['/products', product.id]"
+    class="product-image-link"
+    [attr.aria-label]="'View ' + product.title">
 
-          <app-add-to-cart [product]="product"></app-add-to-cart>
-        </div>
+    <div class="product-image">
+
+      <img
+        [src]="product.image"
+        [alt]="product.title">
+
+      <div class="hover-actions">
+
+        <button
+          type="button"
+          aria-label="Add to wishlist"
+          (click)="$event.preventDefault(); $event.stopPropagation(); onAddToWishlist(product)">
+
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8">
+
+            <path
+              d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z">
+            </path>
+
+          </svg>
+
+          <span class="tooltip">Wishlist</span>
+
+        </button>
+
+        <app-add-to-cart
+          [product]="product"
+          (click)="$event.preventDefault(); $event.stopPropagation()">
+        </app-add-to-cart>
+
       </div>
 
-      <a [routerLink]="['/products', product.id]" class="product-name">{{ product.title }}</a>
-      <p class="product-price">${{ product.price | number:'1.2-2' }}</p>
-
     </div>
-  }
+
+  </a>
+
+  <a
+    [routerLink]="['/products', product.id]"
+    class="product-name">
+    {{ product.title }}
+  </a>
+
+  <a
+    [routerLink]="['/products', product.id]"
+    class="product-price">
+    ${{ product.price | number:'1.2-2' }}
+  </a>
+
+</div>
+
+}
 
 </section>
 
 <section class="pagination">
 
-  <button
-    type="button"
-    class="prev-btn"
-    [disabled]="currentPage() === 1"
-    (click)="prevPage()">
-    Prev
-  </button>
+<button
+type="button"
+class="prev-btn"
+[disabled]="currentPage() === 1"
+(click)="prevPage()">
+Prev </button>
 
-  @for (page of pageNumbers(); track page) {
-    <button
-      type="button"
-      [class.active]="page === currentPage()"
-      (click)="goToPage(page)">
-      {{ page }}
-    </button>
-  }
+@for (page of pageNumbers(); track page) {
 
-  <button
-    type="button"
-    class="next-btn"
-    [disabled]="currentPage() === maxPage()"
-    (click)="nextPage()">
-    Next
-  </button>
+<button
+  type="button"
+  [class.active]="page === currentPage()"
+  (click)="goToPage(page)">
+  {{ page }}
+</button>
+
+}
+
+<button
+type="button"
+class="next-btn"
+[disabled]="currentPage() === maxPage()"
+(click)="nextPage()">
+Next </button>
 
 </section>
 
 <section class="features-strip">
+
   <div class="feature">
     <h3>Free Shipping</h3>
-    <p>On all orders over $50, with easy returns nationwide.</p>
+    <p>
+      On all orders over $50, with easy returns nationwide.
+    </p>
   </div>
 
   <div class="feature">
     <h3>30 Day Returns</h3>
-    <p>Not the right fit? Return or exchange within 30 days.</p>
+    <p>
+      Not the right fit? Return or exchange within 30 days.
+    </p>
   </div>
 
   <div class="feature">
     <h3>Secure Checkout</h3>
-    <p>100% secure payment, your details are always protected.</p>
+    <p>
+      100% secure payment, your details are always protected.
+    </p>
   </div>
+
 </section>

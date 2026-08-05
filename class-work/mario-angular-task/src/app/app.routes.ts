@@ -39,7 +39,6 @@ export const routes: Routes = [
 
       {
         path: 'products',
-        canActivate: [authGuard],
         loadComponent: () =>
           import('./pages/products/products.component')
             .then(m => m.ProductsComponent)
@@ -47,7 +46,6 @@ export const routes: Routes = [
 
       {
         path: 'products/:id',
-        canActivate: [authGuard],
         loadComponent: () =>
           import('./pages/single-product-view/single-product-view')
             .then(m => m.SingleProductViewComponent)
@@ -55,7 +53,6 @@ export const routes: Routes = [
 
       {
         path: 'cart',
-        canActivate: [authGuard],
         loadComponent: () =>
           import('./pages/cart/cart')
             .then(m => m.CartComponent)
@@ -63,7 +60,6 @@ export const routes: Routes = [
 
       {
         path: 'contact',
-        canActivate: [authGuard],
         loadComponent: () =>
           import('./pages/contact/contact')
             .then(m => m.ContactComponent)
@@ -79,7 +75,6 @@ export const routes: Routes = [
 
       {
         path: 'wishlist',
-        canActivate: [authGuard],
         loadComponent: () =>
           import('./pages/wishlist/wishlist')
             .then(m => m.WishlistComponent)
@@ -95,16 +90,36 @@ export const routes: Routes = [
 
       {
         path: 'about',
-        canActivate: [authGuard],
         loadComponent: () =>
           import('./pages/about/about')
             .then(m => m.AboutComponent)
+      },
+
+      {
+        path: 'not-found',
+        loadComponent: () =>
+          import('./pages/not-found/not-found.component')
+            .then(m => m.NotFoundComponent)
+      },
+
+      {
+        path: 'unauthorized',
+        loadComponent: () =>
+          import('./pages/unauthorized/unauthorized')
+            .then(m => m.UnauthorizedComponent)
+      },
+
+      {
+        path: 'forbidden',
+        loadComponent: () =>
+          import('./pages/forbidden/forbidden')
+            .then(m => m.ForbiddenComponent)
       }
 
     ]
 
   },
 
-  { path: '**', redirectTo: '' }
+  { path: '**', redirectTo: '/not-found' }
 
 ];

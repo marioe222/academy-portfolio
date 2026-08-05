@@ -1,27 +1,44 @@
 :host {
   display: flex;
   justify-content: center;
+  align-items: center;
   width: 100%;
+  min-height: 100vh;
   padding: 60px 80px;
   box-sizing: border-box;
+  background: #faf7f2;
 }
+
+/* =========================
+   FORM
+========================= */
 
 form {
   width: 100%;
   max-width: 400px;
   margin: 0 auto;
   box-sizing: border-box;
+  background: #ffffff;
+  padding: 45px 40px;
+  border-radius: 4px;
+  box-shadow: 0 2px 24px rgba(43, 36, 32, 0.06);
 
   h2 {
-    font-size: 28px;
-    font-weight: 700;
-    margin: 0 0 25px;
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 30px;
+    margin: 0 0 28px;
     text-align: left;
+    line-height: 1.25;
   }
 
   label {
+    font-family: 'Inter', sans-serif;
     font-weight: 600;
-    font-size: 14px;
+    font-size: 12px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #2b2420;
     display: block;
     margin-top: 20px;
     margin-bottom: 8px;
@@ -32,73 +49,266 @@ form {
   }
 
   input {
+    font-family: 'Inter', sans-serif;
     width: 100%;
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+    padding: 12px 14px;
+    border: 1px solid #d8cfc4;
+    border-radius: 2px;
     font-size: 14px;
+    color: #2b2420;
     box-sizing: border-box;
+    transition: 0.3s;
 
     &:focus {
       outline: none;
       border-color: #8b5e34;
     }
+
+    &::placeholder {
+      color: #b8ab9c;
+    }
   }
 
   small {
+    font-family: 'Inter', sans-serif;
     display: block;
     color: #c0392b;
     font-size: 12px;
     margin-top: 6px;
+    line-height: 1.4;
   }
 
   br {
     display: none;
   }
 
+  /* =========================
+     BUTTON
+  ========================= */
+
   button {
+    font-family: 'Inter', sans-serif;
     display: block;
-    padding: 14px 30px;
-    background: #fff;
-    color: #333;
-    border: 1px solid #333;
-    border-radius: 4px;
-    font-size: 14px;
+    width: 100%;
+    padding: 15px 30px;
+    background: #2b2420;
+    color: #faf7f2;
+    border: 1.5px solid #2b2420;
+    border-radius: 2px;
+    font-size: 13px;
     font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
     cursor: pointer;
     transition: 0.3s;
     white-space: nowrap;
-    margin-top: 25px;
+    margin-top: 28px;
 
     &:hover:not(:disabled) {
-      background: #333;
-      color: #fff;
+      background: #8b5e34;
+      border-color: #8b5e34;
     }
 
     &:disabled {
-      border-color: #ccc;
-      color: #aaa;
+      background: transparent;
+      border-color: #e8ddd0;
+      color: #b8ab9c;
       cursor: not-allowed;
     }
   }
 
+  /* =========================
+     AUTH SWITCH
+  ========================= */
+
   .auth-switch {
-    margin-top: 20px;
+    font-family: 'Inter', sans-serif;
+    margin-top: 22px;
     text-align: left;
     font-size: 13px;
-    color: #555;
+    color: #6b5f52;
+    line-height: 1.6;
 
     a {
       color: #8b5e34;
       font-weight: 600;
-      text-decoration: underline;
+      text-decoration: none;
+      border-bottom: 1px solid #8b5e34;
+      transition: 0.3s;
+
+      &:hover {
+        color: #2b2420;
+        border-color: #2b2420;
+      }
     }
   }
 
+  /* =========================
+     GENERAL ERROR
+  ========================= */
+
   p:not(.auth-switch) {
+    font-family: 'Inter', sans-serif;
     color: #c0392b;
     font-size: 13px;
     text-align: left;
-    margin-top: 15px;
+    margin-top: 16px;
+    line-height: 1.5;
+  }
+}
+
+/* =====================================================
+   TABLET
+   768px - 1024px
+===================================================== */
+
+@media (max-width: 1024px) {
+
+  :host {
+    padding: 55px 40px;
+  }
+
+  form {
+    max-width: 400px;
+
+    h2 {
+      font-size: 28px;
+    }
+  }
+}
+
+/* =====================================================
+   MOBILE
+   576px - 767px
+===================================================== */
+
+@media (max-width: 767px) {
+
+  :host {
+    padding: 45px 25px;
+  }
+
+  form {
+    max-width: 450px;
+    padding: 38px 28px;
+
+    h2 {
+      font-size: 25px;
+      margin-bottom: 24px;
+    }
+
+    label {
+      font-size: 11px;
+      margin-top: 18px;
+    }
+
+    input {
+      padding: 12px 13px;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px 20px;
+    }
+
+    .auth-switch {
+      font-size: 13px;
+    }
+  }
+}
+
+/* =====================================================
+   SMALL MOBILE
+   Up to 575px
+===================================================== */
+
+@media (max-width: 575px) {
+
+  :host {
+    padding: 35px 20px;
+  }
+
+  form {
+    max-width: 100%;
+    padding: 30px 22px;
+    box-shadow: none;
+
+    h2 {
+      font-size: 23px;
+      margin-bottom: 22px;
+    }
+
+    label {
+      font-size: 11px;
+      margin-top: 17px;
+      margin-bottom: 7px;
+    }
+
+    input {
+      padding: 11px 12px;
+      font-size: 13px;
+    }
+
+    small {
+      font-size: 11px;
+    }
+
+    button {
+      margin-top: 24px;
+      padding: 13px 18px;
+      font-size: 12px;
+    }
+
+    .auth-switch {
+      margin-top: 18px;
+      font-size: 12px;
+    }
+
+    p:not(.auth-switch) {
+      font-size: 12px;
+    }
+  }
+}
+
+/* =====================================================
+   VERY SMALL PHONES
+   Up to 375px
+===================================================== */
+
+@media (max-width: 375px) {
+
+  :host {
+    padding: 30px 15px;
+  }
+
+  form {
+    padding: 25px 18px;
+
+    h2 {
+      font-size: 21px;
+    }
+
+    label {
+      font-size: 10px;
+    }
+
+    input {
+      padding: 10px 11px;
+      font-size: 13px;
+    }
+
+    button {
+      padding: 13px 15px;
+      font-size: 11px;
+    }
+
+    .auth-switch {
+      font-size: 11px;
+    }
+
+    p:not(.auth-switch) {
+      font-size: 11px;
+    }
   }
 }

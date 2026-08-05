@@ -1,11 +1,12 @@
 import { Component, OnInit, signal, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { ProductService } from '../../services/product.service';
 import { Product } from '../../core/auth/models/product';
 import { CartService } from '../../services/cart.service';
 import { WishlistService } from '../../services/wishlist.service';
+import { AuthService } from '../../core/auth/services/auth.service';
 
 @Component({
   selector: 'app-single-product-view',
@@ -17,9 +18,11 @@ import { WishlistService } from '../../services/wishlist.service';
 export class SingleProductViewComponent implements OnInit {
 
   private route = inject(ActivatedRoute);
+  private router = inject(Router);
   private productService = inject(ProductService);
   private cartService = inject(CartService);
   private wishlistService = inject(WishlistService);
+  private authService = inject(AuthService);
 
   product = signal<Product | null>(null);
   relatedProducts = signal<Product[]>([]);
@@ -79,7 +82,21 @@ export class SingleProductViewComponent implements OnInit {
     this.activeTab.set(tab);
   }
 
+  private redirectToLogin(): void {
+    const current = this.product();
+    const returnUrl = current ? `/products/${current.id}` : '/products';
+
+    this.router.navigate(['/login'], {
+      queryParams: { returnUrl }
+    });
+  }
+
   onAddToCart(): void {
+    if (!this.authService.isAuthenticated()) {
+      this.redirectToLogin();
+      return;
+    }
+
     const current = this.product();
     if (!current) {
       return;
@@ -98,6 +115,11 @@ export class SingleProductViewComponent implements OnInit {
   }
 
   onToggleWishlist(): void {
+    if (!this.authService.isAuthenticated()) {
+      this.redirectToLogin();
+      return;
+    }
+
     const current = this.product();
     if (!current) {
       return;

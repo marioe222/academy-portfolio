@@ -22,8 +22,8 @@ export const adminGuard: CanActivateFn = (route, state) => {
       return true;
     }
 
-    console.warn(`[adminGuard] User role is "${existingUser.role}", not admin — redirecting to /`);
-    router.navigate(['/']);
+    console.warn(`[adminGuard] User role is "${existingUser.role}", not admin — redirecting to /forbidden`);
+    router.navigate(['/forbidden']);
     return false;
   }
 
@@ -35,8 +35,8 @@ export const adminGuard: CanActivateFn = (route, state) => {
         return true;
       }
 
-      console.warn(`[adminGuard] User role is "${user.role}", not admin — redirecting to /`);
-      router.navigate(['/']);
+      console.warn(`[adminGuard] User role is "${user.role}", not admin — redirecting to /forbidden`);
+      router.navigate(['/forbidden']);
       return false;
     }),
     catchError(() => {

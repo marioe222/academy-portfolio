@@ -1,8 +1,10 @@
 .footer {
   width: 100%;
-  padding: 60px 80px 30px;
-  background: #ffffff;
-  color: #333;
+  padding: 70px 80px 30px;
+
+  background: #faf7f2;
+  color: #6b5f52;
+
   box-sizing: border-box;
 
   * {
@@ -10,40 +12,55 @@
   }
 
   .footer-top {
-    display: flex;
-    justify-content: space-between;
-    gap: 40px;
-    flex-wrap: wrap;
+    display: grid;
+
+    grid-template-columns:
+      1.5fr
+      1fr
+      1fr
+      1.5fr;
+
+    gap: 50px;
+
+    width: 100%;
 
     .footer-address {
-      flex: 1 1 250px;
-
       p {
+        font-family: 'Inter', sans-serif;
         margin: 0;
+
         font-size: 14px;
         line-height: 1.6;
-        color: #555;
+
+        color: #6b5f52;
       }
     }
 
     .footer-col {
-      flex: 1 1 150px;
       display: flex;
       flex-direction: column;
 
       h4 {
+        font-family: 'Fraunces', serif;
+        font-weight: 500;
         margin: 0 0 20px;
-        font-size: 15px;
-        font-weight: 600;
-        color: #111;
+
+        font-size: 16px;
+
+        color: #2b2420;
       }
 
       a {
+        font-family: 'Inter', sans-serif;
         text-decoration: none;
-        color: #555;
+
+        color: #6b5f52;
+
         font-size: 14px;
+
         margin-bottom: 12px;
-        transition: 0.3s;
+
+        transition: color 0.3s ease;
 
         &:hover {
           color: #8b5e34;
@@ -52,42 +69,76 @@
     }
 
     .newsletter {
-      flex: 1 1 280px;
+
+      h4 {
+        font-family: 'Fraunces', serif;
+        font-weight: 500;
+        margin: 0 0 20px;
+        font-size: 16px;
+        color: #2b2420;
+      }
 
       .subscribe-form {
         display: flex;
         align-items: center;
-        border-bottom: 1px solid #333;
+
+        width: 100%;
+        max-width: 300px;
+
+        border-bottom: 1px solid #2b2420;
+
         padding-bottom: 6px;
-        max-width: 280px;
 
         input {
+          font-family: 'Inter', sans-serif;
           flex: 1;
+
+          min-width: 0;
+
           border: none;
           outline: none;
+          background: transparent;
+
           font-size: 13px;
+
           padding: 4px 0;
-          color: #333;
+
+          color: #2b2420;
 
           &::placeholder {
-            color: #999;
+            color: #a89e93;
           }
         }
 
         button {
+          font-family: 'Inter', sans-serif;
+          flex-shrink: 0;
+
           background: none;
           border: none;
+
           font-size: 12px;
           font-weight: 600;
-          letter-spacing: 0.5px;
-          text-decoration: underline;
+
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+
+          text-decoration: none;
+          border-bottom: 1px solid #8b5e34;
+
           cursor: pointer;
-          color: #333;
+
+          color: #8b5e34;
+
           white-space: nowrap;
-          padding: 0;
+
+          padding: 0 0 2px;
+
+          transition: color 0.3s ease, border-color 0.3s ease;
 
           &:hover {
-            color: #8b5e34;
+            color: #2b2420;
+            border-color: #2b2420;
           }
         }
       }
@@ -96,15 +147,179 @@
 
   .footer-divider {
     border: none;
-    border-top: 1px solid #e0e0e0;
-    margin: 40px 0 20px;
+
+    border-top: 1px solid #e8ddd0;
+
+    margin: 45px 0 20px;
   }
 
   .footer-bottom {
+
     p {
+      font-family: 'Inter', sans-serif;
       margin: 0;
+
       font-size: 13px;
-      color: #666;
+
+      color: #a89e93;
+    }
+  }
+}
+
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 1024px) {
+
+  .footer {
+    padding: 55px 40px 25px;
+
+    .footer-top {
+      grid-template-columns:
+        1.5fr
+        1fr
+        1fr;
+
+      gap: 40px;
+
+      .newsletter {
+        grid-column: 1 / -1;
+
+        margin-top: 10px;
+
+        .subscribe-form {
+          max-width: 350px;
+        }
+      }
+    }
+  }
+}
+
+
+/* =========================================
+   SMALL TABLET
+   ========================================= */
+
+@media (max-width: 768px) {
+
+  .footer {
+    padding: 50px 25px 25px;
+
+    .footer-top {
+      grid-template-columns: 1fr 1fr;
+
+      gap: 35px 25px;
+
+      .footer-address {
+        grid-column: 1 / -1;
+      }
+
+      .newsletter {
+        grid-column: 1 / -1;
+
+        .subscribe-form {
+          max-width: 100%;
+        }
+      }
+    }
+
+    .footer-divider {
+      margin: 35px 0 20px;
+    }
+  }
+}
+
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 480px) {
+
+  .footer {
+    padding: 45px 20px 20px;
+
+    .footer-top {
+      display: flex;
+      flex-direction: column;
+
+      gap: 30px;
+
+      .footer-address {
+        p {
+          font-size: 13px;
+        }
+      }
+
+      .footer-col {
+        h4 {
+          margin-bottom: 14px;
+        }
+
+        a {
+          font-size: 13px;
+          margin-bottom: 10px;
+        }
+      }
+
+      .newsletter {
+        width: 100%;
+
+        .subscribe-form {
+          width: 100%;
+          max-width: none;
+
+          input {
+            font-size: 13px;
+          }
+
+          button {
+            font-size: 11px;
+          }
+        }
+      }
+    }
+
+    .footer-divider {
+      margin: 35px 0 18px;
+    }
+
+    .footer-bottom {
+      p {
+        font-size: 12px;
+        line-height: 1.5;
+      }
+    }
+  }
+}
+
+
+/* =========================================
+   VERY SMALL PHONES
+   ========================================= */
+
+@media (max-width: 360px) {
+
+  .footer {
+    padding: 40px 15px 18px;
+
+    .footer-top {
+      gap: 25px;
+    }
+
+    .newsletter {
+
+      .subscribe-form {
+        input {
+          font-size: 12px;
+        }
+
+        button {
+          font-size: 10px;
+        }
+      }
     }
   }
 }

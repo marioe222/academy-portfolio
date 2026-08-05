@@ -1,7 +1,7 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { passwordValidator } from '../../validators/password.validator';
 import { AuthService } from '../../core/auth/services/auth.service';
@@ -22,6 +22,7 @@ export class LoginComponent implements OnInit {
   private fb = inject(FormBuilder);
   private authService = inject(AuthService);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
 
   loginForm!: FormGroup;
   errorMessage = signal('');
@@ -45,7 +46,17 @@ export class LoginComponent implements OnInit {
       .subscribe({
         next: () => {
           this.errorMessage.set('');
-          this.router.navigate(['/']);
+
+          const user = this.authService.getCurrentUser();
+          const role = user?.role?.toLowerCase();
+
+          if (role === 'admin') {
+            this.router.navigate(['/admin']);
+            return;
+          }
+
+          const returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/';
+          this.router.navigate([returnUrl]);
         },
 
         error: () => {

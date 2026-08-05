@@ -1,4 +1,6 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal, ViewChild, ElementRef } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { CartService } from '../../../services/cart.service';
 import { AuthService } from '../../../core/auth/services/auth.service';
@@ -7,6 +9,8 @@ import { AuthService } from '../../../core/auth/services/auth.service';
   selector: 'app-header',
   standalone: true,
   imports: [
+    CommonModule,
+    FormsModule,
     RouterLink,
     RouterLinkActive
   ],
@@ -22,8 +26,31 @@ export class HeaderComponent {
   cartCount = this.cartService.cartCount;
   isLoggedIn = this.authService.isLoggedIn;
 
-  onSearchClick(): void {
-    this.router.navigate(['/products'], { queryParams: { search: true } });
+  searchOpen = signal(false);
+  searchTerm = signal('');
+
+  @ViewChild('searchInput') searchInputRef?: ElementRef<HTMLInputElement>;
+
+  toggleSearch(): void {
+    this.searchOpen.update(open => !open);
+
+    if (this.searchOpen()) {
+      setTimeout(() => {
+        this.searchInputRef?.nativeElement.focus();
+      });
+    }
+  }
+
+  onSearchSubmit(): void {
+    const term = this.searchTerm().trim();
+
+    if (!term) {
+      return;
+    }
+
+    this.router.navigate(['/products'], { queryParams: { search: term } });
+    this.searchOpen.set(false);
+    this.searchTerm.set('');
   }
 
   onCartClick(): void {

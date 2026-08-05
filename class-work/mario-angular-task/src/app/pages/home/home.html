@@ -9,27 +9,25 @@
     <button type="button" routerLink="/products">Shop Now</button>
   </div>
 
-  <div class="hero-image">
-    <img src="assets/images/imagehome1.jfif" alt="Model wearing a stylish jacket" />
-  </div>
+  @if (featuredProduct(); as product) {
+    <a [routerLink]="['/products', product.id]" class="hero-image">
+      <img [src]="product.image" [alt]="product.title" />
+    </a>
+  }
 </section>
 
 <section class="categories">
-  <div class="category-card">
-    <img src="assets/images/mentshirt.jfif" alt="Men's shirts" />
+  @for (product of categoryPicks(); track product.id) {
+    <div class="category-card">
+      <a [routerLink]="['/products', product.id]">
+        <img [src]="product.image" [alt]="product.title" />
+      </a>
 
-    <h2>Shirts</h2>
+      <h2>{{ product.title }}</h2>
 
-    <a routerLink="/products">View More</a>
-  </div>
-
-  <div class="category-card">
-    <img src="assets/images/menjacket.jfif" alt="Men's jackets" />
-
-    <h2>Jackets</h2>
-
-    <a routerLink="/products">View More</a>
-  </div>
+      <a routerLink="/products">View More</a>
+    </div>
+  }
 </section>
 
 <section class="products">
@@ -38,50 +36,32 @@
   <p>Find a style to suit your taste with our great selection</p>
 
   <div class="product-grid">
-    <a routerLink="/products" class="product-card">
-      <img src="assets/images/slimjacket.jfif" alt="Slim fit denim jacket" />
+    @for (product of topPicks(); track product.id) {
+      <a [routerLink]="['/products', product.id]" class="product-card">
+        <img [src]="product.image" [alt]="product.title" />
 
-      <h3>Slim Fit Denim Jacket</h3>
+        <h3>{{ product.title }}</h3>
 
-      <strong>$85.00</strong>
-    </a>
-
-    <a routerLink="/products" class="product-card">
-      <img src="assets/images/cottonshirt.webp" alt="Classic cotton shirt" />
-
-      <h3>Classic Cotton Shirt</h3>
-
-      <strong>$32.00</strong>
-    </a>
-
-    <a routerLink="/products" class="product-card">
-      <img src="assets/images/chinotrousermen.jfif" alt="Chino trousers" />
-
-      <h3>Chino Trousers</h3>
-
-      <strong>$45.00</strong>
-    </a>
-
-    <a routerLink="/products" class="product-card">
-      <img src="assets/images/leatherboots.jfif" alt="Leather boots" />
-
-      <h3>Leather Boots</h3>
-
-      <strong>$98.00</strong>
-    </a>
+        <strong>${{ product.price }}</strong>
+      </a>
+    }
   </div>
 
   <a routerLink="/products" class="view">View More</a>
 </section>
 
 <section class="arrival">
-  <img src="assets/images/newarrivalmen.jfif" alt="New arrival wool overcoat" />
+  @if (newArrival(); as product) {
+    <a [routerLink]="['/products', product.id]">
+      <img [src]="product.image" [alt]="product.title" />
+    </a>
 
-  <div>
-    <span>New Arrivals</span>
+    <div>
+      <span>New Arrivals</span>
 
-    <h2>Wool Overcoat</h2>
+      <h2>{{ product.title }}</h2>
 
-    <button type="button" routerLink="/products">Order Now</button>
-  </div>
+      <button type="button" [routerLink]="['/products', product.id]">Order Now</button>
+    </div>
+  }
 </section>

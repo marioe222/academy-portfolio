@@ -45,20 +45,34 @@
       </a>
     }
 
-    <button type="button" class="icon-btn" aria-label="Search" (click)="onSearchClick()">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <circle cx="11" cy="11" r="8"></circle>
-        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-      </svg>
-    </button>
+    <div class="search-wrapper">
+      @if (searchOpen()) {
+        <input
+          #searchInput
+          type="text"
+          class="search-input"
+          placeholder="Search products..."
+          [ngModel]="searchTerm()"
+          (ngModelChange)="searchTerm.set($event)"
+          (keyup.enter)="onSearchSubmit()"
+        />
+      }
+
+      <button type="button" class="icon-btn" aria-label="Search" (click)="toggleSearch()">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+    </div>
 
     <a routerLink="/wishlist" routerLinkActive="active" class="icon-btn" aria-label="Wishlist">
       <svg

@@ -1,11 +1,12 @@
 import { Component, OnInit, computed, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { ProductService } from '../../services/product.service';
 import { Product } from '../../core/auth/models/product';
 import { WishlistService } from '../../services/wishlist.service';
+import { AuthService } from '../../core/auth/services/auth.service';
 import { AddToCartComponent } from '../addtocart/addtocart';
 
 @Component({
@@ -19,21 +20,42 @@ export class ProductsComponent implements OnInit {
 
   private productService = inject(ProductService);
   private wishlistService = inject(WishlistService);
+  private authService = inject(AuthService);
+  private router = inject(Router);
+  private route = inject(ActivatedRoute);
 
   allProducts = signal<Product[]>([]);
 
   pageSize = signal(16);
   sortBy = signal('default');
   currentPage = signal(1);
+  searchTerm = signal('');
 
   ngOnInit(): void {
     this.productService.getProducts().subscribe(products => {
       this.allProducts.set(products);
     });
+
+    this.route.queryParams.subscribe(params => {
+      this.searchTerm.set(params['search'] || '');
+      this.currentPage.set(1);
+    });
   }
 
+  filteredProducts = computed(() => {
+    const term = this.searchTerm().toLowerCase().trim();
+
+    if (!term) {
+      return this.allProducts();
+    }
+
+    return this.allProducts().filter(p =>
+      p.title.toLowerCase().includes(term)
+    );
+  });
+
   sortedProducts = computed(() => {
-    const products = [...this.allProducts()];
+    const products = [...this.filteredProducts()];
     const sort = this.sortBy();
 
     switch (sort) {
@@ -101,6 +123,13 @@ export class ProductsComponent implements OnInit {
   }
 
   onAddToWishlist(product: Product): void {
+    if (!this.authService.isAuthenticated()) {
+      this.router.navigate(['/login'], {
+        queryParams: { returnUrl: '/products' }
+      });
+      return;
+    }
+
     this.wishlistService.addToWishlist({
       id: String(product.id),
       name: product.title,

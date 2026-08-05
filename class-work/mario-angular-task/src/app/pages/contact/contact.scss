@@ -2,21 +2,27 @@
   display: block;
 }
 
+/* =========================
+   CONTACT BANNER
+========================= */
+
 .contact-banner {
   width: 100%;
   padding: 60px 80px;
-  background: #f6f2ea;
+  background: #e8ddd0;
   text-align: center;
   box-sizing: border-box;
 
   .breadcrumb {
+    font-family: 'Inter', sans-serif;
     font-size: 13px;
-    color: #777;
+    color: #6b5f52;
     margin-bottom: 10px;
 
     a {
-      color: #777;
+      color: #6b5f52;
       text-decoration: none;
+      transition: 0.3s;
 
       &:hover {
         color: #8b5e34;
@@ -24,43 +30,58 @@
     }
 
     span {
-      color: #333;
+      color: #2b2420;
     }
   }
 
   h1 {
     margin: 0;
-    font-size: 32px;
-    font-weight: 600;
+    font-size: 34px;
+    line-height: 1.3;
   }
 }
 
+/* =========================
+   GET IN TOUCH
+========================= */
+
 .get-in-touch {
   text-align: center;
-  padding: 60px 80px 40px;
+  padding: 70px 80px 45px;
   box-sizing: border-box;
+  background: #ffffff;
 
   h2 {
-    font-size: 28px;
-    font-weight: 700;
-    margin: 0 0 15px;
+    font-size: 30px;
+    margin: 0 0 16px;
+    line-height: 1.3;
   }
 
   p {
+    font-family: 'Inter', sans-serif;
     max-width: 600px;
     margin: 0 auto;
-    color: #777;
+    color: #6b5f52;
     font-size: 14px;
     line-height: 1.7;
   }
 }
 
+/* =========================
+   CONTACT CONTENT
+========================= */
+
 .contact-content {
   display: grid;
   grid-template-columns: 1fr 1.3fr;
   gap: 80px;
-  padding: 0 80px 60px;
+  padding: 0 80px 70px;
   box-sizing: border-box;
+  background: #ffffff;
+
+  /* =========================
+     CONTACT INFO
+  ========================= */
 
   .contact-info {
     display: flex;
@@ -77,41 +98,54 @@
       }
 
       h4 {
+        font-family: 'Fraunces', serif;
+        font-weight: 500;
         margin: 0 0 6px;
-        font-size: 16px;
-        font-weight: 700;
+        font-size: 17px;
+        line-height: 1.4;
       }
 
       p {
+        font-family: 'Inter', sans-serif;
         margin: 0;
         font-size: 14px;
-        color: #666;
+        color: #6b5f52;
         line-height: 1.6;
       }
     }
   }
 
+  /* =========================
+     CONTACT FORM
+  ========================= */
+
   .contact-form {
 
     .form-field {
-      margin-bottom: 20px;
+      margin-bottom: 22px;
 
       label {
+        font-family: 'Inter', sans-serif;
         display: block;
-        font-size: 14px;
+        font-size: 12px;
         font-weight: 600;
-        margin-bottom: 8px;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        color: #2b2420;
+        margin-bottom: 10px;
       }
 
       input,
       textarea {
+        font-family: 'Inter', sans-serif;
         width: 100%;
-        padding: 12px;
-        border: 1px solid #ccc;
-        border-radius: 4px;
+        padding: 12px 14px;
+        border: 1px solid #d8cfc4;
+        border-radius: 2px;
         font-size: 14px;
+        color: #2b2420;
         box-sizing: border-box;
-        font-family: inherit;
+        transition: 0.3s;
 
         &:focus {
           outline: none;
@@ -119,45 +153,55 @@
         }
 
         &::placeholder {
-          color: #aaa;
+          color: #b8ab9c;
         }
       }
 
       textarea {
         resize: vertical;
+        min-height: 140px;
       }
     }
 
     .success-message {
-      color: #2e7d32;
+      font-family: 'Inter', sans-serif;
+      color: #4a7c4e;
       font-size: 14px;
       margin-bottom: 15px;
+      line-height: 1.5;
     }
 
     .submit-btn {
-      padding: 14px 40px;
-      background: #fff;
-      color: #333;
-      border: 1px solid #333;
-      border-radius: 4px;
-      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      padding: 15px 42px;
+      background: #2b2420;
+      color: #faf7f2;
+      border: 1.5px solid #2b2420;
+      border-radius: 2px;
+      font-size: 13px;
       font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
       cursor: pointer;
       transition: 0.3s;
 
       &:hover {
-        background: #333;
-        color: #fff;
+        background: #8b5e34;
+        border-color: #8b5e34;
       }
     }
   }
 }
 
+/* =========================
+   FEATURES STRIP
+========================= */
+
 .features-strip {
   display: flex;
   justify-content: space-around;
-  padding: 50px 80px;
-  background: #f6f2ea;
+  padding: 55px 80px;
+  background: #faf7f2;
   flex-wrap: wrap;
   gap: 30px;
   box-sizing: border-box;
@@ -167,14 +211,379 @@
 
     h3 {
       font-size: 18px;
-      font-weight: 600;
       margin: 0 0 10px;
+      line-height: 1.4;
     }
 
     p {
+      font-family: 'Inter', sans-serif;
       font-size: 14px;
-      color: #777;
+      color: #a89e93;
       margin: 0;
+      line-height: 1.6;
     }
+  }
+}
+
+/* =====================================================
+   LARGE TABLET
+   993px - 1200px
+===================================================== */
+
+@media (max-width: 1200px) {
+
+  .contact-banner {
+    padding: 55px 60px;
+  }
+
+  .get-in-touch {
+    padding: 60px 60px 40px;
+  }
+
+  .contact-content {
+    gap: 50px;
+    padding: 0 60px 60px;
+  }
+
+  .features-strip {
+    padding: 45px 60px;
+  }
+}
+
+/* =====================================================
+   TABLET
+   768px - 992px
+===================================================== */
+
+@media (max-width: 992px) {
+
+  .contact-banner {
+    padding: 50px 40px;
+
+    h1 {
+      font-size: 30px;
+    }
+  }
+
+  .get-in-touch {
+    padding: 55px 40px 35px;
+
+    h2 {
+      font-size: 27px;
+    }
+  }
+
+  .contact-content {
+    grid-template-columns: 1fr;
+    gap: 45px;
+    padding: 0 40px 55px;
+
+    .contact-info {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+    }
+
+    .contact-form {
+      width: 100%;
+    }
+  }
+
+  .features-strip {
+    padding: 45px 40px;
+    gap: 25px;
+
+    .feature {
+      flex: 1 1 200px;
+
+      h3 {
+        font-size: 17px;
+      }
+    }
+  }
+}
+
+/* =====================================================
+   MOBILE
+   576px - 767px
+===================================================== */
+
+@media (max-width: 767px) {
+
+  .contact-banner {
+    padding: 45px 25px;
+
+    .breadcrumb {
+      font-size: 12px;
+    }
+
+    h1 {
+      font-size: 27px;
+    }
+  }
+
+  .get-in-touch {
+    padding: 45px 25px 32px;
+
+    h2 {
+      font-size: 25px;
+      margin-bottom: 14px;
+    }
+
+    p {
+      font-size: 13px;
+    }
+  }
+
+  .contact-content {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 0 25px 50px;
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+
+      .info-item {
+        gap: 12px;
+
+        h4 {
+          font-size: 16px;
+        }
+
+        p {
+          font-size: 13px;
+        }
+      }
+    }
+
+    .contact-form {
+
+      .form-field {
+        margin-bottom: 20px;
+
+        label {
+          font-size: 11px;
+        }
+
+        input,
+        textarea {
+          font-size: 13px;
+          padding: 11px 12px;
+        }
+
+        textarea {
+          min-height: 130px;
+        }
+      }
+
+      .success-message {
+        font-size: 13px;
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 14px 20px;
+        font-size: 12px;
+      }
+    }
+  }
+
+  .features-strip {
+    padding: 40px 25px;
+    flex-direction: column;
+    gap: 30px;
+
+    .feature {
+      width: 100%;
+      flex: none;
+      text-align: center;
+
+      h3 {
+        font-size: 17px;
+      }
+
+      p {
+        font-size: 13px;
+      }
+    }
+  }
+}
+
+/* =====================================================
+   SMALL MOBILE
+   Up to 575px
+===================================================== */
+
+@media (max-width: 575px) {
+
+  .contact-banner {
+    padding: 35px 20px;
+
+    .breadcrumb {
+      font-size: 11px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 24px;
+    }
+  }
+
+  .get-in-touch {
+    padding: 40px 20px 28px;
+
+    h2 {
+      font-size: 22px;
+    }
+
+    p {
+      font-size: 12px;
+      line-height: 1.7;
+    }
+  }
+
+  .contact-content {
+    gap: 35px;
+    padding: 0 20px 40px;
+
+    .contact-info {
+      gap: 22px;
+
+      .info-item {
+        gap: 10px;
+
+        h4 {
+          font-size: 15px;
+          margin-bottom: 5px;
+        }
+
+        p {
+          font-size: 12px;
+        }
+      }
+    }
+
+    .contact-form {
+
+      .form-field {
+        margin-bottom: 18px;
+
+        label {
+          font-size: 10px;
+          margin-bottom: 8px;
+        }
+
+        input,
+        textarea {
+          padding: 10px 11px;
+          font-size: 12px;
+        }
+
+        textarea {
+          min-height: 120px;
+        }
+      }
+
+      .success-message {
+        font-size: 12px;
+      }
+
+      .submit-btn {
+        padding: 13px 18px;
+        font-size: 11px;
+      }
+    }
+  }
+
+  .features-strip {
+    padding: 35px 20px;
+    gap: 25px;
+
+    .feature {
+
+      h3 {
+        font-size: 16px;
+        margin-bottom: 8px;
+      }
+
+      p {
+        font-size: 12px;
+      }
+    }
+  }
+}
+
+/* =====================================================
+   VERY SMALL PHONES
+   Up to 375px
+===================================================== */
+
+@media (max-width: 375px) {
+
+  .contact-banner {
+    padding: 30px 15px;
+
+    h1 {
+      font-size: 22px;
+    }
+  }
+
+  .get-in-touch {
+    padding: 35px 15px 25px;
+
+    h2 {
+      font-size: 20px;
+    }
+  }
+
+  .contact-content {
+    padding: 0 15px 35px;
+    gap: 30px;
+
+    .contact-info {
+
+      .info-item {
+
+        h4 {
+          font-size: 14px;
+        }
+
+        p {
+          font-size: 11px;
+        }
+      }
+    }
+
+    .contact-form {
+
+      .form-field {
+
+        label {
+          font-size: 10px;
+        }
+
+        input,
+        textarea {
+          padding: 9px 10px;
+          font-size: 12px;
+        }
+
+        textarea {
+          min-height: 110px;
+        }
+      }
+
+      .submit-btn {
+        padding: 12px 15px;
+        font-size: 11px;
+      }
+    }
+  }
+
+  .features-strip {
+    padding: 30px 15px;
   }
 }
