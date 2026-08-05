@@ -23,9 +23,13 @@
         <img [src]="product.image" [alt]="product.title" />
       </a>
 
-      <h2>{{ product.title }}</h2>
+      <h2>
+        <a [routerLink]="['/products', product.id]" class="product-title-link">
+          {{ product.title }}
+        </a>
+      </h2>
 
-      <a routerLink="/products">View More</a>
+      <a routerLink="/products" class="category-link">View More</a>
     </div>
   }
 </section>
